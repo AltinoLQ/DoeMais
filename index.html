@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoeMais</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>DoeMais</h1>
+        <p>Conectando quem precisa a quem pode ajudar</p>
+    </header>
+
+    <nav>
+        <a href="#" id="nav-donations" class="active">Doações</a>
+        <a href="#" id="nav-register-product">Pedido de Doação</a>
+        <a href="#" id="nav-register-company">Cadastrar Empresa</a>
+    </nav>
+
+    <main>
+        <div id="donations-view">
+            <section class="lista">
+                <h2>Itens Necessários</h2>
+                <div id="donationList">
+                    <p>Carregando doações...</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="register-product-view" class="hidden">
+            <section class="solicitacao">
+                <h2>Publicar Nova Necessidade</h2>
+                <form id="productForm">
+                    <label for="empresaSelect">Selecione a Empresa:</label>
+                    <select id="empresaSelect" required>
+                        <option value="">Carregando empresas...</option>
+                    </select>
+                    
+                    <label for="item">Nome do Produto/Item:</label>
+                    <input type="text" id="item" placeholder="Ex: Cestas Básicas, Cobertores" required>
+                    
+                    <label for="descricao">Descrição:</label>
+                    <textarea id="descricao" placeholder="Detalhes como quantidade, tipo, urgência, etc." required></textarea>
+                    
+                    <button type="submit">Publicar Item</button>
+                </form>
+            </section>
+        </div>
+
+        <div id="register-company-view" class="hidden">
+            <section class="solicitacao">
+                <h2>Cadastrar Nova Empresa</h2>
+                <form id="companyForm">
+                    <label for="companyName">Nome da Empresa/Instituição:</label>
+                    <input type="text" id="companyName" required>
+                    
+                    <label for="companyLocation">Localização (Cidade, Estado):</label>
+                    <input type="text" id="companyLocation" required>
+                    
+                    <button type="submit">Cadastrar Empresa</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 DoeMais</p>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDM6JxHZLXMF4bUuXsm1N6rOs9EvkWc3RE",
+            authDomain: "doemais-25960.firebaseapp.com",
+            projectId: "doemais-25960",
+            storageBucket: "doemais-25960.appspot.com",
+            messagingSenderId: "533308974533",
+            appId: "1:533308974533:web:708ea30a324a648041d7ac",
+            measurementId: "G-WCV566ZX4K"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
